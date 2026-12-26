@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipVault — 100% Offline Windows Gaming Clip Organizer, Trimmer &amp; Captions Studio</title>
+  <meta name="description" content="Reclaim 100+ GB from ShadowPlay, SteelSeries Moments, OBS &amp; Medal, trim dead footage losslessly in under 1 second, add offline Hebrew+English (Heblish) captions, and export watermark-free clips for Discord, YouTube, WhatsApp &amp; TikTok." />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0a0a0d;
+      --card: #111116;
+      --border: #23232e;
+      --fg: #f4f4f8;
+      --muted: #9899ad;
+      --primary: #8b5cf6;
+      --primary-hover: #7c3aed;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 14px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 15px;
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.45);
+    }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--fg); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--fg);
+      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn:hover { border-color: var(--primary); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      cursor: pointer; border: 1px solid transparent; transition: 0.16s ease;
+    }
+    .btn-primary {
+      background: var(--primary); color: #fff;
+      box-shadow: 0 6px 24px rgba(139, 92, 246, 0.35);
+    }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--card); color: var(--fg); border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--primary); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 48px;
+      background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(139, 92, 246, 0.22), transparent 70%);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.1fr 0.95fr; gap: 36px; align-items: center;
+    }
+    @media (max-width: 880px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(139, 92, 246, 0.14); border: 1px solid rgba(139, 92, 246, 0.4);
+      color: #c4b5fd; font-size: 12px; font-weight: 600; margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(32px, 4.7vw, 50px); line-height: 1.08; font-weight: 900;
+      letter-spacing: -0.03em; margin-bottom: 18px;
+    }
+    .accent { color: #a78bfa; }
+    .hero-sub { font-size: 16px; color: var(--muted); max-width: 560px; margin-bottom: 24px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--muted); }
+    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot-green { width: 7px; height: 7px; border-radius: 50%; background: var(--success); display: inline-block; }
+
+    /* Interactive App Preview Mockup */
+    .mockup {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(139, 92, 246, 0.18);
+    }
+    .mockup-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; background: var(--card); border-bottom: 1px solid var(--border);
+      font-size: 12px; color: var(--muted); gap: 8px;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; background: #2d2d3a; display: block; }
+    .mockup-tabs {
+      display: flex; gap: 4px; padding: 8px 14px; background: #0c0c10; border-bottom: 1px solid var(--border);
+    }
+    .mock-tab {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      padding: 5px 10px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .mock-tab.active {
+      background: rgba(139, 92, 246, 0.16); border-color: rgba(139, 92, 246, 0.45); color: #ddd6fe;
+    }
+    .mockup-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .mock-pane { display: none; flex-direction: column; gap: 12px; }
+    .mock-pane.active { display: flex; }
+    .video-stage {
+      position: relative; border-radius: 12px; aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #171226 0%, #090910 55%, #161024 100%);
+      border: 1px solid #262238; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between; padding: 12px;
+    }
+    .stage-top { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; flex-wrap: wrap; }
+    .badge {
+      padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 11px;
+      background: rgba(17, 17, 22, 0.92); border: 1px solid var(--border);
+    }
+    .badge-green { color: var(--success); border-color: rgba(34, 197, 94, 0.4); }
+    .badge-purple { color: #c4b5fd; border-color: rgba(139, 92, 246, 0.45); }
+    .caption-preview {
+      align-self: center; text-align: center; font-weight: 900; font-size: 19px;
+      color: #ffe522; text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 4px 12px #000;
+      padding: 4px 10px;
+    }
+    .waveform {
+      display: grid; grid-template-columns: repeat(32, 1fr); align-items: center; gap: 3px;
+      height: 44px; padding: 6px 8px; border-radius: 9px; background: var(--card); border: 1px solid var(--border);
+    }
+    .waveform span { display: block; border-radius: 2px; background: #2c2c3c; }
+    .waveform span.hi { background: var(--primary); }
+    .waveform span.peak { background: var(--danger); }
+    .stat-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center;
+    }
+    .stat-box {
+      padding: 10px 8px; border-radius: 10px; background: var(--card); border: 1px solid var(--border);
+    }
+    .stat-val { font-size: 15px; font-weight: 800; color: var(--fg); }
+    .stat-val.green { color: var(--success); }
+    .stat-val.warn { color: var(--warning); }
+    .stat-lbl { font-size: 11px; color: var(--muted); }
+    .mini-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .mini-row small { color: var(--muted); display: block; font-size: 11px; }
+    .bar-track { height: 8px; border-radius: 99px; background: #1d1d27; overflow: hidden; display: flex; gap: 2px; }
+
+    /* Supported apps strip */
+    .compat-strip {
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: var(--surface); padding: 18px 0;
+    }
+    .compat-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+      font-size: 12px; color: var(--muted);
+    }
+    .compat-pill {
+      padding: 5px 11px; border-radius: 8px; background: var(--card); border: 1px solid var(--border);
+      color: var(--fg); font-weight: 600; font-size: 12px;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .sec-head { text-align: center; max-width: 700px; margin: 0 auto 40px; }
+    .sec-head h2 { font-size: clamp(26px, 3.6vw, 38px); font-weight: 900; letter-spacing: -0.025em; margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); font-size: 15px; }
+
+    /* Features */
+    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 900px) { .feat-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .feat-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card:hover { border-color: rgba(139, 92, 246, 0.45); }
+    .feat-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(139, 92, 246, 0.14); border: 1px solid rgba(139, 92, 246, 0.35);
+      display: grid; place-items: center; font-size: 18px;
+    }
+    .card h3 { font-size: 16px; font-weight: 800; }
+    .card p { font-size: 13.5px; color: var(--muted); }
+
+    /* Compare Table */
+    .table-wrap {
+      overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); background: var(--card);
+      max-width: 880px; margin: 0 auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 13px 16px; text-align: start; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    th { background: var(--surface); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    td.pro-col { color: #ddd6fe; font-weight: 600; }
+    td.free-col { color: var(--muted); }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+    @media (max-width: 900px) { .pricing-grid { grid-template-columns: 1fr; } }
+    .price-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+      position: relative;
+    }
+    .price-card.featured {
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.16) 0%, var(--card) 55%);
+      border: 2px solid var(--primary);
+      box-shadow: 0 18px 50px rgba(139, 92, 246, 0.22);
+    }
+    .pop-tag {
+      position: absolute; top: -12px; inset-inline-end: 18px;
+      background: var(--primary); color: #fff; font-size: 11px; font-weight: 800;
+      padding: 4px 10px; border-radius: 999px; letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    .plan-name { font-size: 15px; font-weight: 800; color: #c4b5fd; }
+    .plan-price { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 6px; }
+    .plan-price strong { font-size: 40px; font-weight: 900; line-height: 1; }
+    .plan-price .strike { color: var(--muted); text-decoration: line-through; font-size: 18px; font-weight: 600; }
+    .plan-price .per { color: var(--muted); font-size: 13px; }
+    .plan-desc { font-size: 13px; color: var(--muted); }
+    .plan-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 16px; font-size: 13px; }
+    .plan-list li { display: flex; align-items: flex-start; gap: 8px; color: var(--fg); }
+    .plan-list li.note { color: var(--warning); font-size: 12px; }
+    .chk { color: var(--success); font-weight: 900; }
+    .warn-ico { color: var(--warning); font-weight: 900; }
+
+    /* FAQ */
+    .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    details {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+    }
+    summary { font-weight: 700; font-size: 14px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    summary::after { content: "+"; color: var(--primary); font-size: 18px; font-weight: 700; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 36px 0; text-align: center;
+      font-size: 13px; color: var(--muted); background: var(--surface);
+    }
+    .footer-links {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 12px 0;
+    }
+    .footer-links a { color: var(--fg); opacity: 0.85; }
+    .footer-links a:hover { color: #a78bfa; opacity: 1; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon">CV</span>
+        <span>ClipVault</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#compare" data-i18n="navCompare">Free vs Pro</a>
+        <a href="#pricing" data-i18n="navPricing">Pricing</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
+      </div>
+      <div class="nav-actions">
+        <button id="langToggle" class="lang-btn" type="button">עברית (RTL)</button>
+        <a href="https://github.com/TootyFruty/clipvault-releases/releases/latest" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="navDownload">Download Free</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill" data-i18n="heroPill">⚡ 100% Local Windows Desktop App · Zero Cloud Uploads</div>
+        <h1 data-i18n="heroTitle">Stop Letting Gaming Clips <span class="accent">Destroy Your SSD</span>.</h1>
+        <p class="hero-sub" data-i18n="heroSub">
+          Clean bloated gameplay recordings in under 1 second without quality loss, stitch multi-part highlights with synced voiceover and offline Hebrew + English (Heblish) captions, and export directly for Discord, YouTube, WhatsApp &amp; TikTok.
+        </p>
+        <div class="hero-ctas">
+          <a href="https://github.com/TootyFruty/clipvault-releases/releases/latest" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="ctaDownload">Download Free (Windows 10/11)</a>
+          <a href="#pricing" class="btn btn-secondary" data-i18n="ctaPricing">See Pro ($5/mo or $19 Lifetime)</a>
+        </div>
+        <div class="trust-row">
+          <span><i class="dot-green"></i> <b data-i18n="trust1">100% Offline Processing</b></span>
+          <span><i class="dot-green"></i> <b data-i18n="trust2">Zero Watermarks on Free</b></span>
+          <span><i class="dot-green"></i> <b data-i18n="trust3">NVENC / AMD / QuickSync GPU</b></span>
+        </div>
+      </div>
+
+      <div class="mockup" aria-label="ClipVault UI Preview">
+        <div class="mockup-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span>ClipVault · Windows Desktop Studio</span>
+          <span class="badge badge-green">100% Local</span>
+        </div>
+        <div class="mockup-tabs" role="tablist">
+          <button type="button" class="mock-tab active" data-pane="studio" data-i18n="tabStudio">Clip &amp; Captions Studio</button>
+          <button type="button" class="mock-tab" data-pane="dashboard" data-i18n="tabDash">SSD Dashboard</button>
+          <button type="button" class="mock-tab" data-pane="cleanup" data-i18n="tabClean">Dead-Footage Cleaner</button>
+        </div>
+        <div class="mockup-body">
+          <!-- Studio Pane -->
+          <div class="mock-pane active" id="pane-studio">
+            <div class="video-stage">
+              <div class="stage-top">
+                <span class="badge">Dota 2 · 1440p 60fps</span>
+                <span class="badge badge-green">-98.4% Size</span>
+              </div>
+              <div class="caption-preview" dir="rtl">אחי איזה 1v4 clutch ב-Dota!</div>
+              <div class="stage-top">
+                <span class="badge badge-purple">Local Offline Captions · RTL Fixed</span>
+                <span class="badge">00:14.2 / 00:18.0</span>
+              </div>
+            </div>
+            <div class="waveform" id="mockWave" aria-hidden="true"></div>
+            <div class="stat-strip">
+              <div class="stat-box">
+                <div class="stat-val">2.42 GB</div>
+                <div class="stat-lbl" data-i18n="statRaw">Raw Recording</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val green">9.1 MB</div>
+                <div class="stat-lbl" data-i18n="statOut">Discord Ready</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val green">+142 GB</div>
+                <div class="stat-lbl" data-i18n="statSaved">SSD Reclaimed</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Pane -->
+          <div class="mock-pane" id="pane-dashboard">
+            <div class="stat-strip">
+              <div class="stat-box">
+                <div class="stat-val">184.6 GB</div>
+                <div class="stat-lbl">112 Clips Indexed</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val warn">129.4 GB</div>
+                <div class="stat-lbl">Reclaimable</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val green">1.82 TB</div>
+                <div class="stat-lbl">Live C: SSD</div>
+              </div>
+            </div>
+            <div class="mini-row" style="flex-direction:column; align-items:stretch;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <strong>Storage Breakdown by Game</strong>
+                <span style="color:var(--muted);">Real-Time</span>
+              </div>
+              <div class="bar-track">
+                <span style="width:45%; background:#8b5cf6;"></span>
+                <span style="width:28%; background:#22c55e;"></span>
+                <span style="width:17%; background:#f59e0b;"></span>
+                <span style="width:10%; background:#38bdf8;"></span>
+              </div>
+            </div>
+            <div class="mini-row">
+              <div><strong>SteelSeries Moments</strong><small>84 clips · Loudest-moment thumbnails</small></div>
+              <span class="badge badge-purple">83.1 GB</span>
+            </div>
+            <div class="mini-row">
+              <div><strong>ClipVault Exports</strong><small>Trimmed manually · Uploaded: YouTube</small></div>
+              <span class="badge badge-green">412 MB</span>
+            </div>
+          </div>
+
+          <!-- Cleanup Pane -->
+          <div class="mock-pane" id="pane-cleanup">
+            <div class="mini-row">
+              <div><strong>Rule 1 · Saved Studio Trim</strong><small>Overrides all fallback rules · Multi-part lossless</small></div>
+              <span class="badge badge-purple">Priority 1</span>
+            </div>
+            <div class="mini-row">
+              <div><strong>Rule 2 · Audio Hype / Noise Detector</strong><small>Auto-keeps loudest squad reaction window</small></div>
+              <span class="badge">Priority 2</span>
+            </div>
+            <div class="mini-row">
+              <div><strong>Rule 3 · Keep Last 30s (Replay Tail)</strong><small>Moves bloated raw file safely to Recycle Bin</small></div>
+              <span class="badge badge-green">-92% Size</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="compat-strip">
+    <div class="container compat-inner">
+      <span data-i18n="compatLabel">Auto-detects clips from:</span>
+      <span class="compat-pill">NVIDIA ShadowPlay</span>
+      <span class="compat-pill">SteelSeries Moments</span>
+      <span class="compat-pill">OBS Studio</span>
+      <span class="compat-pill">Windows Game Bar</span>
+      <span class="compat-pill">AMD ReLive</span>
+      <span class="compat-pill">Medal.tv</span>
+      <span class="compat-pill">Outplayed</span>
+      <span class="compat-pill">Steam Recording</span>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="container">
+      <div class="sec-head">
+        <h2 data-i18n="featTitle">Built for PC Gamers Tired of Full SSDs &amp; Clunky Editors</h2>
+        <p data-i18n="featSub">Everything you need to clean, trim, voiceover, caption, and share gaming highlights — running locally on your own Windows PC.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="card">
+          <div class="feat-icon">✂️</div>
+          <h3 data-i18n="f1Title">Lossless Dead-Footage Cleaner</h3>
+          <p data-i18n="f1Desc">Keep only your saved Studio trims, detected audio hype peaks, or the last 20–60 seconds in under 1 second per clip — while moving bloated raw files safely to Recycle Bin or an Archive drive.</p>
+        </div>
+        <div class="card">
+          <div class="feat-icon">💬</div>
+          <h3 data-i18n="f2Title">100% Offline Heblish &amp; RTL Captions</h3>
+          <p data-i18n="f2Desc">Runs local speech-to-text on your PC with automatic Hebrew RTL BiDi fixing. Pro unlocks the ivrit.ai Large-v3-Turbo model and Custom English Words so words like "Dota" or "Ranked" stay in crisp English letters.</p>
+        </div>
+        <div class="card">
+          <div class="feat-icon">🎙️</div>
+          <h3 data-i18n="f3Title">Multi-Part Trim + Synced Voiceover</h3>
+          <p data-i18n="f3Desc">Cut and connect unlimited moments from one recording, record live mic commentary directly over your trimmed parts with automatic game-audio ducking, and preview instantly.</p>
+        </div>
+        <div class="card">
+          <div class="feat-icon">🚀</div>
+          <h3 data-i18n="f4Title">Discord, YouTube, WhatsApp &amp; TikTok</h3>
+          <p data-i18n="f4Desc">One-click presets auto-target under 10 MB for Discord, 16 MB for WhatsApp, 16:9 HD/60fps for YouTube, or 9:16 vertical for TikTok/Shorts — plus direct sharing and GPU encoding.</p>
+        </div>
+        <div class="card">
+          <div class="feat-icon">💾</div>
+          <h3 data-i18n="f5Title">Live SSD Dashboard &amp; Loudest Thumbnails</h3>
+          <p data-i18n="f5Desc">Real-time drive usage, per-game storage breakdown, loudest-moment preview thumbnails, duplicate/silent/old detection, and export trim-mode badges on every ClipVault Export.</p>
+        </div>
+        <div class="card">
+          <div class="feat-icon">🔒</div>
+          <h3 data-i18n="f6Title">Private, Offline &amp; Watermark-Free</h3>
+          <p data-i18n="f6Desc">No ClipVault accounts, no cloud render queues, and zero watermarks even on the Free tier. Your clips stay on your PC unless you explicitly choose to upload one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" style="padding-top: 16px;">
+    <div class="container">
+      <div class="sec-head">
+        <h2 data-i18n="cmpTitle">Free vs ClipVault Pro</h2>
+        <p data-i18n="cmpSub">Transparent limits — test ClipVault freely with zero watermarks before you ever pay a dollar.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="colFeat">Feature</th>
+              <th data-i18n="colFree">Free ($0)</th>
+              <th data-i18n="colPro">ClipVault Pro ($5/mo or $19 Lifetime)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="r1">Watermarks on exported videos</td>
+              <td class="free-col" data-i18n="r1f">Zero watermarks</td>
+              <td class="pro-col" data-i18n="r1p">Zero watermarks</td>
+            </tr>
+            <tr>
+              <td data-i18n="r2">Discord, WhatsApp, YouTube 16:9 &amp; Archive exports</td>
+              <td class="free-col" data-i18n="r2f">Unlimited</td>
+              <td class="pro-col" data-i18n="r2p">Unlimited + TikTok / Reels / Shorts 9:16 crop</td>
+            </tr>
+            <tr>
+              <td data-i18n="r3">Offline speech-to-text caption models</td>
+              <td class="free-col" data-i18n="r3f">Whisper Small / Base (more grammar &amp; word mistakes)</td>
+              <td class="pro-col" data-i18n="r3p">ivrit.ai Large-v3-Turbo Hebrew + Large-v3-Turbo</td>
+            </tr>
+            <tr>
+              <td data-i18n="r4">Caption styles, .srt export &amp; Custom English Words</td>
+              <td class="free-col" data-i18n="r4f">TikTok Pop style only</td>
+              <td class="pro-col" data-i18n="r4p">All 4 styles + .srt file + Custom English Words</td>
+            </tr>
+            <tr>
+              <td data-i18n="r5">Trim Dead Footage batch cleaner</td>
+              <td class="free-col" data-i18n="r5f">Up to 3 clips per run</td>
+              <td class="pro-col" data-i18n="r5p">Unlimited batch trimming</td>
+            </tr>
+            <tr>
+              <td data-i18n="r6">Multi-part trim &amp; Voiceover Studio</td>
+              <td class="free-col" data-i18n="r6f">Up to 2 parts · 1 take (Whole Video)</td>
+              <td class="pro-col" data-i18n="r6p">Unlimited parts · Unlimited takes · Trimmed-only + Auto-Ducking</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <h2 data-i18n="priceTitle">Simple, Honest Pricing — No Forced Subscriptions</h2>
+        <p data-i18n="priceSub">Start free forever with zero watermarks. Upgrade to Pro monthly for $5 or grab the $19 Lifetime Launch License once and keep it forever (up to 3 PCs).</p>
+      </div>
+      <div class="pricing-grid">
+        <!-- Free -->
+        <div class="price-card">
+          <div>
+            <div class="plan-name" data-i18n="freeName">Free</div>
+            <div class="plan-price">
+              <strong>$0</strong>
+              <span class="per" data-i18n="freePer">forever</span>
+            </div>
+            <p class="plan-desc" data-i18n="freeDesc">Try ClipVault on your own ShadowPlay, SteelSeries, or OBS clips with zero watermarks.</p>
+            <ul class="plan-list">
+              <li><span class="chk">✓</span> <span data-i18n="fr1">Full scanner + real-time SSD dashboard</span></li>
+              <li><span class="chk">✓</span> <span data-i18n="fr2">Unlimited Clean Disk recycle / archive</span></li>
+              <li><span class="chk">✓</span> <span data-i18n="fr3">Trim Dead Footage (up to 3 clips per batch)</span></li>
+              <li><span class="chk">✓</span> <span data-i18n="fr4">Unlimited watermark-free Discord / WhatsApp / YouTube 16:9 / Archive exports</span></li>
+              <li><span class="chk">✓</span> <span data-i18n="fr5">Up to 2 trim parts &amp; 1 voiceover take per clip</span></li>
+              <li class="note"><span class="warn-ico">⚠</span> <span data-i18n="fr6">Free Whisper Small captions (may have noticeably more grammar &amp; word mistakes than Pro's ivrit.ai model)</span></li>
+            </ul>
+          </div>
+          <a href="https://github.com/TootyFruty/clipvault-releases/releases/latest" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="freeBtn">Download Free</a>
+        </div>
+
+        <!-- Pro Lifetime (Featured) -->
+        <div class="price-card featured">
+          <span class="pop-tag" data-i18n="lifeBadge">Launch Offer · Best Value</span>
+          <div>
+            <div class="plan-name" data-i18n="lifeName">ClipVault Pro Lifetime</div>
+            <div class="plan-price">
+              <strong>$19</strong>
+              <span class="strike">$29</span>
+              <span class="per" data-i18n="lifePer">one-time</span>
+            </div>
+            <p class="plan-desc" data-i18n="lifeDesc">Pay once, keep forever. Zero monthly bills, works 100% offline after activation on up to 3 PCs.</p>
+            <ul class="plan-list">
+              <li><span class="chk">✓</span> <span data-i18n="pr1">ivrit.ai Large-v3-Turbo Hebrew &amp; Large-v3-Turbo offline models</span></li>
+              <li><span class="chk">✓</span> <span data-i18n="pr2">Custom English Words for Heblish (Dota, squad names, slang)</span></li>
+              <li><span class="chk">✓</span> <span data-i18n="pr3">All 4 Pro caption styles + separate .srt subtitle export</span></li>
+              <li><span class="chk">✓</span> <span data-i18n="pr4">Unlimited Clean Disk batch trimming &amp; Priority Rules Tree</span></li>
+              <li><span class="chk">✓</span> <span data-i18n="pr5">Unlimited multi-part trimming + TikTok / Reels 9:16 crop</span></li>
+              <li><span class="chk">✓</span> <span data-i18n="pr6">Unlimited Voiceover takes + Trimmed Parts mode + Auto-Ducking</span></li>
+            </ul>
+          </div>
+          <a href="https://buy.polar.sh/polar_cl_aR0IKJRoEn1w2Vr3mFViBCkd04ap53YO1HBVM3DQg7M" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="lifeBtn">Get Lifetime Pro — $19</a>
+        </div>
+
+        <!-- Pro Monthly -->
+        <div class="price-card">
+          <div>
+            <div class="plan-name" data-i18n="moName">ClipVault Pro Monthly</div>
+            <div class="plan-price">
+              <strong>$5</strong>
+              <span class="per" data-i18n="moPer">/ month</span>
+            </div>
+            <p class="plan-desc" data-i18n="moDesc">Every single Pro feature at a low monthly price. Cancel anytime in 1 click.</p>
+            <ul class="plan-list">
+              <li><span class="chk">✓</span> <span data-i18n="mo1">Everything included in ClipVault Pro (up to 3 PCs)</span></li>
+              <li><span class="chk">✓</span> <span data-i18n="mo2">ivrit.ai Large-v3-Turbo offline Hebrew transcription</span></li>
+              <li><span class="chk">✓</span> <span data-i18n="mo3">Custom English Words + all styles + .srt export</span></li>
+              <li><span class="chk">✓</span> <span data-i18n="mo4">Unlimited batch Clean Disk &amp; multi-part studio</span></li>
+              <li><span class="chk">✓</span> <span data-i18n="mo5">TikTok 9:16 crop + unlimited Voiceovers &amp; Auto-Ducking</span></li>
+              <li><span class="chk">✓</span> <span data-i18n="mo6">Instant license key delivered after checkout via Polar</span></li>
+            </ul>
+          </div>
+          <a href="https://buy.polar.sh/polar_cl_UFCmZ5pnAx6O1pmG4X2fDAr8h3RIrJ4Dm8cPJ0wA1gr" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="moBtn">Start Monthly — $5/mo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary data-i18n="q1">Do my gaming clips ever get uploaded to ClipVault servers?</summary>
+          <p data-i18n="a1">Never. Scanning, audio hype detection, lossless trimming, FFmpeg GPU encoding, voiceover mixing, and offline speech-to-text all run 100% locally on your Windows PC. Clips only leave your PC if you explicitly click Upload to send a video to your own YouTube, TikTok, or Discord account.</p>
+        </details>
+        <details>
+          <summary data-i18n="q2">Why is Pro's Hebrew transcription so much more accurate than Free?</summary>
+          <p data-i18n="a2">The Free tier uses OpenAI's smaller general-purpose Whisper Small model, which can make noticeable grammar and word-recognition mistakes in Hebrew. ClipVault Pro unlocks the dedicated Israeli Hebrew ivrit.ai Large-v3-Turbo local model plus Custom English Words for Heblish gaming slang.</p>
+        </details>
+        <details>
+          <summary data-i18n="q3">How many PCs can I activate, and can I move my license?</summary>
+          <p data-i18n="a3">Each Pro license key includes up to 3 active PCs. If you upgrade or format a computer, click "Deactivate on this PC" inside ClipVault (or manage activations in the Polar Customer Portal) to immediately free up a slot.</p>
+        </details>
+        <details>
+          <summary data-i18n="q4">Does ClipVault work with ShadowPlay, SteelSeries Moments, OBS, and Medal?</summary>
+          <p data-i18n="a4">Yes — it auto-detects folders from NVIDIA ShadowPlay, SteelSeries Moments, OBS Studio, Windows Game Bar, AMD ReLive, Medal.tv, Outplayed, and Steam Game Recording, and uses hardware GPU encoding (NVENC, AMD AMF, Intel QuickSync) with automatic CPU fallback.</p>
+        </details>
+        <details>
+          <summary data-i18n="q5">What is your refund policy &amp; how do I get support?</summary>
+          <p data-i18n="a5">We offer a no-hassle 14-day refund on Pro purchases. If anything doesn't work on your setup, email <a href="mailto:eitan@dollytoyie.com" style="color:#a78bfa; text-decoration:underline;">eitan@dollytoyie.com</a> and we'll help you directly or issue a full refund.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>ClipVault</strong> · <span data-i18n="footText">100% Local Windows Gaming Clip Studio &amp; SSD Cleaner.</span></p>
+      <div class="footer-links">
+        <a href="privacy.html" data-i18n="footPrivacy">Privacy Policy</a>
+        <a href="terms.html" data-i18n="footTerms">Terms of Service</a>
+        <a href="terms.html#refunds" data-i18n="footRefund">14-Day Refund Policy</a>
+        <a href="https://github.com/TootyFruty/clipvault-releases/releases/latest" target="_blank" rel="noopener" data-i18n="footReleases">Windows Releases</a>
+        <a href="mailto:eitan@dollytoyie.com">Support: eitan@dollytoyie.com</a>
+      </div>
+      <p style="font-size: 12px; opacity: 0.75;" data-i18n="footMor">
+        © 2026 ClipVault. Payments, global sales tax/VAT, and license delivery are securely handled by Polar.sh (Merchant of Record).
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Render stylized waveform bars
+    const heights = [18,22,14,26,48,72,92,64,34,20,16,28,58,86,98,76,42,24,18,16,22,30,66,88,70,38,22,18,14,20,16,12];
+    const waveEl = document.getElementById('mockWave');
+    heights.forEach((h, i) => {
+      const s = document.createElement('span');
+      s.style.height = Math.max(18, h) + '%';
+      if (i >= 4 && i <= 17) s.className = h >= 85 ? 'peak' : 'hi';
+      waveEl.appendChild(s);
+    });
+
+    // Interactive mockup tabs
+    document.querySelectorAll('.mock-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-pane');
+        document.querySelectorAll('.mock-tab').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.mock-pane').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        const pane = document.getElementById('pane-' + target);
+        if (pane) pane.classList.add('active');
+      });
+    });
+
+    const i18n = {
+      en: {
+        navFeatures: 'Features', navCompare: 'Free vs Pro', navPricing: 'Pricing', navFaq: 'FAQ', navDownload: 'Download Free',
+        heroPill: '⚡ 100% Local Windows Desktop App · Zero Cloud Uploads',
+        heroTitle: 'Stop Letting Gaming Clips <span class="accent">Destroy Your SSD</span>.',
+        heroSub: 'Clean bloated gameplay recordings in under 1 second without quality loss, stitch multi-part highlights with synced voiceover and offline Hebrew + English (Heblish) captions, and export directly for Discord, YouTube, WhatsApp &amp; TikTok.',
+        ctaDownload: 'Download Free (Windows 10/11)', ctaPricing: 'See Pro ($5/mo or $19 Lifetime)',
+        trust1: '100% Offline Processing', trust2: 'Zero Watermarks on Free', trust3: 'NVENC / AMD / QuickSync GPU',
+        tabStudio: 'Clip & Captions Studio', tabDash: 'SSD Dashboard', tabClean: 'Dead-Footage Cleaner',
+        statRaw: 'Raw Recording', statOut: 'Discord Ready', statSaved: 'SSD Reclaimed',
+        compatLabel: 'Auto-detects clips from:',
+        featTitle: 'Built for PC Gamers Tired of Full SSDs & Clunky Editors',
+        featSub: 'Everything you need to clean, trim, voiceover, caption, and share gaming highlights — running locally on your own Windows PC.',
+        f1Title: 'Lossless Dead-Footage Cleaner',
+        f1Desc: 'Keep only your saved Studio trims, detected audio hype peaks, or the last 20–60 seconds in under 1 second per clip — while moving bloated raw files safely to Recycle Bin or an Archive drive.',
+        f2Title: '100% Offline Heblish & RTL Captions',
+        f2Desc: 'Runs local speech-to-text on your PC with automatic Hebrew RTL BiDi fixing. Pro unlocks the ivrit.ai Large-v3-Turbo model and Custom English Words so words like "Dota" or "Ranked" stay in crisp English letters.',
+        f3Title: 'Multi-Part Trim + Synced Voiceover',
+        f3Desc: 'Cut and connect unlimited moments from one recording, record live mic commentary directly over your trimmed parts with automatic game-audio ducking, and preview instantly.',
+        f4Title: 'Discord, YouTube, WhatsApp & TikTok',
+        f4Desc: 'One-click presets auto-target under 10 MB for Discord, 16 MB for WhatsApp, 16:9 HD/60fps for YouTube, or 9:16 vertical for TikTok/Shorts — plus direct sharing and GPU encoding.',
+        f5Title: 'Live SSD Dashboard & Loudest Thumbnails',
+        f5Desc: 'Real-time drive usage, per-game storage breakdown, loudest-moment preview thumbnails, duplicate/silent/old detection, and export trim-mode badges on every ClipVault Export.',
+        f6Title: 'Private, Offline & Watermark-Free',
+        f6Desc: 'No ClipVault accounts, no cloud render queues, and zero watermarks even on the Free tier. Your clips stay on your PC unless you explicitly choose to upload one.',
+        cmpTitle: 'Free vs ClipVault Pro',
+        cmpSub: 'Transparent limits — test ClipVault freely with zero watermarks before you ever pay a dollar.',
+        colFeat: 'Feature', colFree: 'Free ($0)', colPro: 'ClipVault Pro ($5/mo or $19 Lifetime)',
+        r1: 'Watermarks on exported videos', r1f: 'Zero watermarks', r1p: 'Zero watermarks',
+        r2: 'Discord, WhatsApp, YouTube 16:9 & Archive exports', r2f: 'Unlimited', r2p: 'Unlimited + TikTok / Reels / Shorts 9:16 crop',
+        r3: 'Offline speech-to-text caption models', r3f: 'Whisper Small / Base (more grammar & word mistakes)', r3p: 'ivrit.ai Large-v3-Turbo Hebrew + Large-v3-Turbo',
+        r4: 'Caption styles, .srt export & Custom English Words', r4f: 'TikTok Pop style only', r4p: 'All 4 styles + .srt file + Custom English Words',
+        r5: 'Trim Dead Footage batch cleaner', r5f: 'Up to 3 clips per run', r5p: 'Unlimited batch trimming',
+        r6: 'Multi-part trim & Voiceover Studio', r6f: 'Up to 2 parts · 1 take (Whole Video)', r6p: 'Unlimited parts · Unlimited takes · Trimmed-only + Auto-Ducking',
+        priceTitle: 'Simple, Honest Pricing — No Forced Subscriptions',
+        priceSub: 'Start free forever with zero watermarks. Upgrade to Pro monthly for $5 or grab the $19 Lifetime Launch License once and keep it forever (up to 3 PCs).',
+        freeName: 'Free', freePer: 'forever', freeDesc: 'Try ClipVault on your own ShadowPlay, SteelSeries, or OBS clips with zero watermarks.',
+        fr1: 'Full scanner + real-time SSD dashboard', fr2: 'Unlimited Clean Disk recycle / archive',
+        fr3: 'Trim Dead Footage (up to 3 clips per batch)', fr4: 'Unlimited watermark-free Discord / WhatsApp / YouTube 16:9 / Archive exports',
+        fr5: 'Up to 2 trim parts & 1 voiceover take per clip',
+        fr6: 'Free Whisper Small captions (may have noticeably more grammar & word mistakes than Pro\'s ivrit.ai model)',
+        freeBtn: 'Download Free',
+        lifeBadge: 'Launch Offer · Best Value', lifeName: 'ClipVault Pro Lifetime', lifePer: 'one-time',
+        lifeDesc: 'Pay once, keep forever. Zero monthly bills, works 100% offline after activation on up to 3 PCs.',
+        pr1: 'ivrit.ai Large-v3-Turbo Hebrew & Large-v3-Turbo offline models',
+        pr2: 'Custom English Words for Heblish (Dota, squad names, slang)',
+        pr3: 'All 4 Pro caption styles + separate .srt subtitle export',
+        pr4: 'Unlimited Clean Disk batch trimming & Priority Rules Tree',
+        pr5: 'Unlimited multi-part trimming + TikTok / Reels 9:16 crop',
+        pr6: 'Unlimited Voiceover takes + Trimmed Parts mode + Auto-Ducking',
+        lifeBtn: 'Get Lifetime Pro — $19',
+        moName: 'ClipVault Pro Monthly', moPer: '/ month', moDesc: 'Every single Pro feature at a low monthly price. Cancel anytime in 1 click.',
+        mo1: 'Everything included in ClipVault Pro (up to 3 PCs)', mo2: 'ivrit.ai Large-v3-Turbo offline Hebrew transcription',
+        mo3: 'Custom English Words + all styles + .srt export', mo4: 'Unlimited batch Clean Disk & multi-part studio',
+        mo5: 'TikTok 9:16 crop + unlimited Voiceovers & Auto-Ducking', mo6: 'Instant license key delivered after checkout via Polar',
+        moBtn: 'Start Monthly — $5/mo',
+        faqTitle: 'Frequently Asked Questions',
+        q1: 'Do my gaming clips ever get uploaded to ClipVault servers?',
+        a1: 'Never. Scanning, audio hype detection, lossless trimming, FFmpeg GPU encoding, voiceover mixing, and offline speech-to-text all run 100% locally on your Windows PC. Clips only leave your PC if you explicitly click Upload to send a video to your own YouTube, TikTok, or Discord account.',
+        q2: 'Why is Pro\'s Hebrew transcription so much more accurate than Free?',
+        a2: 'The Free tier uses OpenAI\'s smaller general-purpose Whisper Small model, which can make noticeable grammar and word-recognition mistakes in Hebrew. ClipVault Pro unlocks the dedicated Israeli Hebrew ivrit.ai Large-v3-Turbo local model plus Custom English Words for Heblish gaming slang.',
+        q3: 'How many PCs can I activate, and can I move my license?',
+        a3: 'Each Pro license key includes up to 3 active PCs. If you upgrade or format a computer, click "Deactivate on this PC" inside ClipVault (or manage activations in the Polar Customer Portal) to immediately free up a slot.',
+        q4: 'Does ClipVault work with ShadowPlay, SteelSeries Moments, OBS, and Medal?',
+        a4: 'Yes — it auto-detects folders from NVIDIA ShadowPlay, SteelSeries Moments, OBS Studio, Windows Game Bar, AMD ReLive, Medal.tv, Outplayed, and Steam Game Recording, and uses hardware GPU encoding (NVENC, AMD AMF, Intel QuickSync) with automatic CPU fallback.',
+        q5: 'What is your refund policy & how do I get support?',
+        a5: 'We offer a no-hassle 14-day refund on Pro purchases. If anything doesn\'t work on your setup, email <a href="mailto:eitan@dollytoyie.com" style="color:#a78bfa; text-decoration:underline;">eitan@dollytoyie.com</a> and we\'ll help you directly or issue a full refund.',
+        footText: '100% Local Windows Gaming Clip Studio & SSD Cleaner.',
+        footPrivacy: 'Privacy Policy', footTerms: 'Terms of Service', footRefund: '14-Day Refund Policy', footReleases: 'Windows Releases',
+        footMor: '© 2026 ClipVault. Payments, global sales tax/VAT, and license delivery are securely handled by Polar.sh (Merchant of Record).'
+      },
+      he: {
+        navFeatures: 'פיצ׳רים', navCompare: 'חינם מול Pro', navPricing: 'מחירים', navFaq: 'שאלות נפוצות', navDownload: 'הורדה בחינם',
+        heroPill: '⚡ תוכנת Windows מקומית 100% אופליין · אפס העלאה לענן',
+        heroTitle: 'תפסיקו לתת לקליפים <span class="accent">לחסל לכם את ה-SSD</span>.',
+        heroSub: 'קצצו קטעים מתים בפחות משנייה ללא איבוד איכות, חברו מספר קטעים עם קריינות מסונכרנת וכתוביות עברית+אנגלית (Heblish) באופליין, וייצאו ישירות ל-Discord, YouTube, WhatsApp ו-TikTok.',
+        ctaDownload: 'הורדה בחינם (Windows 10/11)', ctaPricing: 'תוכניות Pro ($5/חודש או $19 לכל החיים)',
+        trust1: 'עיבוד 100% אופליין', trust2: 'ללא Watermark בחינם', trust3: 'האצת GPU (NVENC / AMD / QSV)',
+        tabStudio: 'סטודיו עריכה וכתוביות', tabDash: 'דשבורד SSD', tabClean: 'ניקוי קטעים מתים',
+        statRaw: 'הקלטה גולמית', statOut: 'מוכן ל-Discord', statSaved: 'נפח SSD שפונה',
+        compatLabel: 'מזהה אוטומטית הקלטות מ:',
+        featTitle: 'נבנה לגיימרים שנמאס להם מ-SSD מלא ותוכנות כבדות',
+        featSub: 'כל הכלים שבאמת צריך כדי לנקות, לחתוך, להקליט קריינות, להוסיף כתוביות ולשתף קליפים — הכל רץ מקומית על המחשב שלך.',
+        f1Title: 'ניקוי קטעים מתים ללא איבוד איכות',
+        f1Desc: 'שומרים רק את הקטע החתוך, רגע ההייפ או 20–60 השניות האחרונות בפחות משנייה לקליפ — ומעבירים את ההקלטה הכבדה בבטחה לסל המיחזור או לארכיון.',
+        f2Title: 'כתוביות Heblish ו-RTL אופליין 100%',
+        f2Desc: 'תמלול מקומי על המחשב עם תיקון RTL אוטומטי לעברית. Pro פותח את מודל ivrit.ai Large-v3-Turbo ומילים מותאמות באנגלית כדי ש-"Dota" ו-"Ranked" יופיעו באותיות אנגליות.',
+        f3Title: 'חיתוך מרובה חלקים + הקלטת Voiceover',
+        f3Desc: 'חברו מספר רגעים מאותו סרטון ללא הגבלה, הקליטו תגובה במיקרופון מסונכרנת לקטעים החתוכים עם הנמכת סאונד משחק אוטומטית.',
+        f4Title: 'ייצוא ושיתוף ל-Discord, YouTube, WhatsApp ו-TikTok',
+        f4Desc: 'פריסטים בקליק מתחת ל-10MB לדיסקורד, 16MB לוואטסאפ, 16:9 HD/60fps ליוטיוב ו-9:16 לטיקטוק — עם שיתוף ישיר והאצת כרטיס מסך.',
+        f5Title: 'דשבורד SSD בזמן אמת ותמונות הייפ',
+        f5Desc: 'מעקב נפח כונן בזמן אמת, פירוק נפח לפי משחק, תמונה ממוזערת מהרגע הרועש ביותר, זיהוי כפולים/ישנים ותגיות מצב חיתוך לכל קליפ מיוצא.',
+        f6Title: 'פרטי, אופליין וללא Watermark',
+        f6Desc: 'בלי חשבונות ClipVault, בלי תורי רנדור בענן ובלי Watermark גם בגרסה החינמית. הסרטונים נשארים אצלכם במחשב.',
+        cmpTitle: 'חינם מול ClipVault Pro',
+        cmpSub: 'הבדלים שקופים וברורים — נסו את ClipVault בחינם בלי Watermark לפני שמשלמים שקל.',
+        colFeat: 'פיצ׳ר', colFree: 'חינם ($0)', colPro: 'ClipVault Pro ($5/חודש או $19 לכל החיים)',
+        r1: 'Watermark על סרטונים מיוצאים', r1f: 'ללא Watermark', r1p: 'ללא Watermark',
+        r2: 'ייצוא ל-Discord, WhatsApp, YouTube 16:9 ו-Archive', r2f: 'ללא הגבלה', r2p: 'ללא הגבלה + חיתוך 9:16 ל-TikTok / Reels / Shorts',
+        r3: 'מודלי תמלול כתוביות באופליין', r3f: 'Whisper Small / Base (יותר טעויות דקדוק ומילים)', r3p: 'ivrit.ai Large-v3-Turbo לעברית + Large-v3-Turbo',
+        r4: 'סגנונות כתוביות, ייצוא .srt ומילים באנגלית', r4f: 'סגנון TikTok Pop בלבד', r4p: 'כל 4 הסגנונות + קובץ .srt + מילים מותאמות באנגלית',
+        r5: 'קיצוץ קטעים מתים באצווה (Clean Disk)', r5f: 'עד 3 קליפים בהרצה', r5p: 'ללא הגבלה',
+        r6: 'חיתוך מרובה חלקים וסטודיו Voiceover', r6f: 'עד 2 חלקים · טייק 1 (וידאו מלא)', r6p: 'חלקים וטייקים ללא הגבלה · מצב קטעים חתוכים + Auto-Ducking',
+        priceTitle: 'תמחור פשוט והוגן — בלי מנוי כפוי',
+        priceSub: 'התחילו בחינם לתמיד בלי Watermark. שדרגו ל-Pro חודשי ב-$5 או קנו רישיון לכל החיים במחיר השקה של $19 פעם אחת (עד 3 מחשבים).',
+        freeName: 'חינם (Free)', freePer: 'לתמיד', freeDesc: 'נסו את ClipVault על הקליפים שלכם מ-ShadowPlay, SteelSeries או OBS ללא Watermark.',
+        fr1: 'סורק מלא + דשבורד SSD בזמן אמת', fr2: 'מחיקה וארכיון בניקוי דיסק ללא הגבלה',
+        fr3: 'קיצוץ קטעים מתים (עד 3 קליפים בכל הרצה)', fr4: 'ייצוא ללא הגבלה וללא Watermark ל-Discord / WhatsApp / YouTube 16:9 / Archive',
+        fr5: 'עד 2 חלקי חיתוך וטייק Voiceover אחד לכל קליפ',
+        fr6: 'כתוביות במודל Whisper Small החינמי (עלול לבצע משמעותית יותר שגיאות בדקדוק ובזיהוי המילה לעומת ivrit.ai ב-Pro)',
+        freeBtn: 'הורדה בחינם',
+        lifeBadge: 'מחיר השקה · הכי משתלם', lifeName: 'ClipVault Pro לכל החיים', lifePer: 'תשלום חד-פעמי',
+        lifeDesc: 'משלמים פעם אחת, שומרים לתמיד. בלי חיוב חודשי, עובד 100% אופליין עד 3 מחשבים.',
+        pr1: 'מודלי ivrit.ai Large-v3-Turbo לעברית חכמה ומדויקת באופליין',
+        pr2: 'מילים מותאמות באנגלית ל-Heblish (Dota, שמות חברים, סלנג)',
+        pr3: 'כל 4 סגנונות הכתוביות + ייצוא קובץ .srt נפרד',
+        pr4: 'קיצוץ קטעים מתים ללא הגבלה באצווה + עץ עדיפויות מלא',
+        pr5: 'חלקי חיתוך ללא הגבלה + חיתוך אנכי 9:16 ל-TikTok / Reels',
+        pr6: 'הקלטות Voiceover ללא הגבלה + מצב קטעים מחוברים + Auto-Ducking',
+        lifeBtn: 'קנה Pro לכל החיים — $19',
+        moName: 'ClipVault Pro חודשי', moPer: '/ לחודש', moDesc: 'גישה מלאה לכל פיצ׳רי ה-Pro במחיר נמוך. ביטול בכל רגע בקליק.',
+        mo1: 'כל מה שכלול ב-ClipVault Pro (עד 3 מחשבים)', mo2: 'מודל ivrit.ai Large-v3-Turbo לעברית מדויקת באופליין',
+        mo3: 'מילים מותאמות באנגלית + כל הסגנונות + ייצוא .srt', mo4: 'ניקוי דיסק וחיתוך מרובה חלקים ללא הגבלה',
+        mo5: 'ייצוא 9:16 ל-TikTok + Voiceover ללא הגבלה ו-Auto-Ducking', mo6: 'מפתח רישיון מיידי מיד אחרי התשלום דרך Polar',
+        moBtn: 'התחל מנוי חודשי — $5/חודש',
+        faqTitle: 'שאלות נפוצות',
+        q1: 'האם הקליפים שלי עולים אי פעם לשרתי ClipVault?',
+        a1: 'לעולם לא. סריקת קבצים, זיהוי פיקים באודיו, חיתוך, קידוד GPU, הקלטת Voiceover ותמלול רצים כולם 100% מקומית על המחשב שלך. סרטון יוצא מהמחשב רק אם תלחץ ידנית על העלאה ל-YouTube, TikTok או Discord שלך.',
+        q2: 'למה התמלול בעברית ב-Pro מדויק הרבה יותר מהחינמי?',
+        a2: 'הגרסה החינמית משתמשת במודל Whisper Small הכללי שעלול לטעות בדקדוק ובזיהוי מילים בעברית. ClipVault Pro פותח את מודל ivrit.ai Large-v3-Turbo המקומי שמאומן במיוחד לעברית ישראלית + מילים מותאמות באנגלית.',
+        q3: 'על כמה מחשבים אפשר להפעיל רישיון, והאם אפשר להעביר מחשב?',
+        a3: 'כל מפתח Pro מאפשר עד 3 מחשבים פעילים. אם מחליפים או מפרמטים מחשב, לוחצים "בטל הפעלה במחשב הזה" באפליקציה (או בפורטל הלקוחות של Polar) והמקום מתפנה מיד.',
+        q4: 'האם זה עובד עם ShadowPlay, SteelSeries Moments, OBS ו-Medal?',
+        a4: 'כן — האפליקציה מזהה אוטומטית תיקיות מ-ShadowPlay, SteelSeries Moments, OBS, Game Bar, AMD ReLive, Medal, Outplayed ו-Steam, ומשתמשת בהאצת כרטיס מסך עם גיבוי אוטומטי ל-CPU.',
+        q5: 'מה מדיניות ההחזר הכספי ואיך מקבלים תמיכה?',
+        a5: 'יש החזר כספי מלא תוך 14 יום על רכישת Pro בלי שאלות מיותרות. לכל בעיה או שאלה אפשר לשלוח מייל אל <a href="mailto:eitan@dollytoyie.com" style="color:#a78bfa; text-decoration:underline;">eitan@dollytoyie.com</a>.',
+        footText: 'סטודיו קליפים וניקוי SSD לגיימרים — 100% מקומי ב-Windows.',
+        footPrivacy: 'מדיניות פרטיות', footTerms: 'תנאי שימוש', footRefund: 'מדיניות החזרים (14 יום)', footReleases: 'הורדות ל-Windows',
+        footMor: '© 2026 ClipVault. תשלומים, מיסים ומסירת רישיונות מנוהלים באופן מאובטח ע״י Polar.sh.'
+      }
+    };
+
+    let currentLang = 'en';
+    const toggleBtn = document.getElementById('langToggle');
+    function applyLang(l) {
+      currentLang = l;
+      document.documentElement.lang = l;
+      document.documentElement.dir = l === 'he' ? 'rtl' : 'ltr';
+      toggleBtn.textContent = l === 'he' ? 'English' : 'עברית (RTL)';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[l][key]) el.innerHTML = i18n[l][key];
+      });
+    }
+    toggleBtn.addEventListener('click', () => applyLang(currentLang === 'en' ? 'he' : 'en'));
+  </script>
+</body>
+</html>

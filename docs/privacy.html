@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — ClipVault</title>
+  <style>
+    :root { --bg:#000; --surface:#0a0a0d; --card:#111116; --border:#23232e; --fg:#f4f4f8; --muted:#9899ad; --primary:#8b5cf6; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.65; }
+    .wrap { max-width:780px; margin:0 auto; padding:48px 20px 80px; }
+    a { color:#a78bfa; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .back { display:inline-block; margin-bottom:24px; font-size:13px; font-weight:600; }
+    h1 { font-size:32px; font-weight:900; margin-bottom:8px; letter-spacing:-0.02em; }
+    .updated { color:var(--muted); font-size:13px; margin-bottom:32px; }
+    h2 { font-size:18px; font-weight:800; margin:28px 0 10px; color:#ddd6fe; }
+    p, li { color:var(--muted); font-size:14.5px; margin-bottom:10px; }
+    ul { padding-left:20px; margin-bottom:14px; }
+    .box { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; margin:20px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html">← Back to ClipVault</a>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: December 26, 2026</p>
+
+    <div class="box">
+      <p style="color:#f4f4f8; margin:0;"><strong>Plain-English Summary:</strong> ClipVault is a local offline Windows desktop app. We do not collect, store, or view your gameplay videos, audio, voiceovers, captions, or personal files. We do not run telemetry or sell user data.</p>
+    </div>
+
+    <h2>1. Local-First Processing</h2>
+    <p>All core features of ClipVault — including folder scanning, real-time disk usage monitoring, thumbnail extraction, audio peak detection, lossless trimming, FFmpeg GPU encoding, live voiceover recording, and local speech-to-text captions (via whisper.cpp) — run 100% locally on your Windows PC. Your videos and recordings never leave your device unless you explicitly initiate an upload to a third-party platform.</p>
+
+    <h2>2. Payments &amp; License Activation (Polar.sh)</h2>
+    <p>ClipVault Pro purchases, global tax/VAT handling, invoicing, and subscription management are processed by <strong>Polar.sh</strong> as our Merchant of Record. ClipVault never sees or stores your credit card or payment details.</p>
+    <p>When you activate, validate, or deactivate a Pro license key inside the desktop app, ClipVault sends only:</p>
+    <ul>
+      <li>Your license key and ClipVault's public Polar Organization ID</li>
+      <li>A simple device label (your Windows computer name) to manage your 3-PC activation limit</li>
+    </ul>
+    <p>Your license status is cached locally in <code>%LOCALAPPDATA%\ClipVault\license.json</code> so Lifetime keys work offline indefinitely and Monthly keys only re-validate periodically when online.</p>
+
+    <h2>3. Optional Direct Platform Uploads (YouTube, TikTok, Discord)</h2>
+    <p>If you choose to use the optional Upload &amp; Share feature:</p>
+    <ul>
+      <li><strong>YouTube (Google API Services):</strong> ClipVault connects directly from your PC to Google OAuth and YouTube Data API v3 using credentials you authorize. OAuth tokens are stored solely on your local computer in <code>%LOCALAPPDATA%\ClipVault\publish_accounts.json</code> and are never sent to ClipVault servers. ClipVault's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+      <li><strong>TikTok:</strong> When you connect TikTok, tokens are stored locally on your PC and used only to upload the specific video you choose to your TikTok Drafts/Inbox or Direct Post.</li>
+      <li><strong>Discord:</strong> If you configure a Discord Webhook URL, it is saved locally on your PC and used solely to send the video you explicitly choose to that channel.</li>
+    </ul>
+    <p>You can disconnect any linked account at any time inside ClipVault's Upload window, which immediately deletes the local token from your PC.</p>
+
+    <h2>4. App Updates &amp; Caption Model Downloads</h2>
+    <p>ClipVault checks public release metadata on GitHub (<code>TootyFruty/clipvault-releases</code>) to notify you of signed software updates, and downloads optional open-source speech-to-text models (Whisper / ivrit.ai) from Hugging Face only when you click Download inside the app.</p>
+
+    <h2>5. Contact</h2>
+    <p>If you have any privacy questions or data deletion requests, contact us at <a href="mailto:eitan@dollytoyie.com">eitan@dollytoyie.com</a>.</p>
+  </div>
+</body>
+</html>
