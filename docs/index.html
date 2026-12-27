@@ -567,8 +567,10 @@
             playsinline
             preload="metadata"
             poster="media/bloatcut-demo-poster.jpg"
+            data-src-en="media/bloatcut-demo-en.mp4"
+            data-src-he="media/bloatcut-demo.mp4"
           >
-            <source src="media/bloatcut-demo.mp4" type="video/mp4" />
+            <source id="demoVideoSource" src="media/bloatcut-demo-en.mp4" type="video/mp4" />
           </video>
           <button type="button" id="demoPlayOverlay" class="demo-play-overlay" aria-label="Play BloatCut Demo">
             <span class="demo-play-circle"><span class="demo-play-tri"></span></span>
@@ -1190,6 +1192,62 @@
       }
     };
 
+    // Interactive demo video player + chapter jump controls
+    const demoVideo = document.getElementById('demoVideo');
+    const demoVideoSource = document.getElementById('demoVideoSource');
+    const demoPlayOverlay = document.getElementById('demoPlayOverlay');
+    const chapterBtns = Array.from(document.querySelectorAll('.chapter-btn[data-seek]'));
+    let pendingVideoRestore = null;
+
+    function syncActiveChapter(t) {
+      let activeIdx = 0;
+      chapterBtns.forEach((btn, idx) => {
+        if (t >= Number(btn.dataset.seek || 0) - 0.25) activeIdx = idx;
+      });
+      chapterBtns.forEach((btn, idx) => btn.classList.toggle('active', idx === activeIdx));
+    }
+
+    function setDemoVideoLang(l) {
+      if (!demoVideo || !demoVideoSource) return;
+      const targetLang = l === 'he' ? 'he' : 'en';
+      const targetSrc = targetLang === 'he' ? demoVideo.dataset.srcHe : demoVideo.dataset.srcEn;
+      if (!targetSrc || demoVideo.dataset.activeLang === targetLang) return;
+
+      const wasPlaying = !demoVideo.paused && !demoVideo.ended;
+      const savedTime = demoVideo.currentTime || 0;
+
+      if (pendingVideoRestore) {
+        demoVideo.removeEventListener('loadedmetadata', pendingVideoRestore);
+        pendingVideoRestore = null;
+      }
+
+      demoVideo.dataset.activeLang = targetLang;
+      demoVideoSource.setAttribute('src', targetSrc);
+      demoVideo.load();
+
+      if (savedTime > 0 || wasPlaying) {
+        pendingVideoRestore = () => {
+          pendingVideoRestore = null;
+          if (savedTime > 0) {
+            const clamped = Number.isFinite(demoVideo.duration)
+              ? Math.min(savedTime, Math.max(0, demoVideo.duration - 0.1))
+              : savedTime;
+            demoVideo.currentTime = clamped;
+            syncActiveChapter(clamped);
+          }
+          if (wasPlaying) {
+            if (demoPlayOverlay) demoPlayOverlay.classList.add('hidden');
+            demoVideo.play().catch(() => {});
+          }
+        };
+        demoVideo.addEventListener('loadedmetadata', pendingVideoRestore, { once: true });
+      }
+    }
+
+    if (demoVideo) {
+      demoVideo.dataset.activeLang = 'en';
+    }
+
     let currentLang = 'en';
     const toggleBtn = document.getElementById('langToggle');
     function applyLang(l) {
@@ -1201,21 +1259,9 @@
         const key = el.getAttribute('data-i18n');
         if (i18n[l][key]) el.innerHTML = i18n[l][key];
       });
+      setDemoVideoLang(l);
     }
     toggleBtn.addEventListener('click', () => applyLang(currentLang === 'en' ? 'he' : 'en'));
-
-    // Interactive demo video player + chapter jump controls
-    const demoVideo = document.getElementById('demoVideo');
-    const demoPlayOverlay = document.getElementById('demoPlayOverlay');
-    const chapterBtns = Array.from(document.querySelectorAll('.chapter-btn[data-seek]'));
-
-    function syncActiveChapter(t) {
-      let activeIdx = 0;
-      chapterBtns.forEach((btn, idx) => {
-        if (t >= Number(btn.dataset.seek || 0) - 0.25) activeIdx = idx;
-      });
-      chapterBtns.forEach((btn, idx) => btn.classList.toggle('active', idx === activeIdx));
-    }
 
     if (demoVideo && demoPlayOverlay) {
       demoPlayOverlay.addEventListener('click', () => {
