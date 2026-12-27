@@ -426,6 +426,7 @@
           <a href="#pricing" class="btn btn-secondary" data-i18n="ctaPricing">See Pro ($5/mo or $19 Lifetime)</a>
         </div>
         <p class="hero-note" data-i18n="heroNote"><b>Instant .exe download</b> · No account required · No watermarks · Uninstall anytime</p>
+        <p class="hero-note" style="margin-top: -10px; font-size: 11.5px; opacity: 0.85;" data-i18n="heroSmartscreen">ℹ️ New indie app: Windows may show <b>“Unknown publisher”</b> — click <b>More info → Run anyway</b> (<a href="#faq-smartscreen" style="color:#a78bfa; text-decoration:underline;">why?</a>)</p>
         <div class="trust-row">
           <span><i class="dot-green"></i> <b data-i18n="trust1">100% Offline Processing</b></span>
           <span><i class="dot-green"></i> <b data-i18n="trust2">Zero Watermarks on Free</b></span>
@@ -895,6 +896,10 @@
           <summary data-i18n="q5">What is your refund policy &amp; how do I get support?</summary>
           <p data-i18n="a5">We offer a no-hassle 14-day refund on Pro purchases. If anything doesn't work on your setup, email <a href="mailto:eitan@dollytoyie.com" style="color:#a78bfa; text-decoration:underline;">eitan@dollytoyie.com</a> and we'll help you directly or issue a full refund.</p>
         </details>
+        <details id="faq-smartscreen">
+          <summary data-i18n="q6">Why does Windows show “Unknown publisher” when installing?</summary>
+          <p data-i18n="a6">BloatCut is a new indie app and isn't signed with a paid Windows Code Signing certificate yet, so Windows SmartScreen displays a standard “Windows protected your PC” notice on first run. Click <b>More info</b> → <b>Run anyway</b> to install. Every release is published transparently on our public GitHub releases page, and the app runs 100% locally on your PC.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -959,6 +964,7 @@
         heroSub: 'Clean bloated gameplay recordings in under 1 second without quality loss, stitch multi-part highlights with synced voiceover and offline Hebrew + English (Heblish) captions, and export directly for Discord, YouTube, WhatsApp &amp; TikTok.',
         ctaDownload: 'Download Free (Windows 10/11)', ctaPricing: 'See Pro ($5/mo or $19 Lifetime)',
         heroNote: '<b>Instant .exe download</b> · No account required · No watermarks · Uninstall anytime',
+        heroSmartscreen: 'ℹ️ New indie app: Windows may show <b>“Unknown publisher”</b> — click <b>More info → Run anyway</b> (<a href="#faq-smartscreen" style="color:#a78bfa; text-decoration:underline;">why?</a>)',
         trust1: '100% Offline Processing', trust2: 'Zero Watermarks on Free', trust3: 'NVENC / AMD / QuickSync GPU',
         tabStudio: 'Clip & Captions Studio', tabDash: 'SSD Dashboard', tabClean: 'Dead-Footage Cleaner',
         statRaw: 'Raw Recording', statOut: 'Discord Ready', statSaved: 'SSD Reclaimed',
@@ -1057,6 +1063,8 @@
         a4: 'Yes — it auto-detects folders from NVIDIA ShadowPlay, SteelSeries Moments, OBS Studio, Windows Game Bar, AMD ReLive, Medal.tv, Outplayed, and Steam Game Recording, and uses hardware GPU encoding (NVENC, AMD AMF, Intel QuickSync) with automatic CPU fallback.',
         q5: 'What is your refund policy & how do I get support?',
         a5: 'We offer a no-hassle 14-day refund on Pro purchases. If anything doesn\'t work on your setup, email <a href="mailto:eitan@dollytoyie.com" style="color:#a78bfa; text-decoration:underline;">eitan@dollytoyie.com</a> and we\'ll help you directly or issue a full refund.',
+        q6: 'Why does Windows show “Unknown publisher” when installing?',
+        a6: 'BloatCut is a new indie app and isn\'t signed with a paid Windows Code Signing certificate yet, so Windows SmartScreen displays a standard “Windows protected your PC” notice on first run. Click <b>More info</b> → <b>Run anyway</b> to install. Every release is published transparently on our public GitHub releases page, and the app runs 100% locally on your PC.',
         footText: '100% Local Windows Gaming Clip Studio & SSD Cleaner.',
         footPrivacy: 'Privacy Policy', footTerms: 'Terms of Service', footRefund: '14-Day Refund Policy', footReleases: 'Windows Releases',
         footMor: '© 2026 BloatCut. Payments, global sales tax/VAT, and license delivery are securely handled by Polar.sh (Merchant of Record).'
@@ -1068,6 +1076,7 @@
         heroSub: 'קצצו קטעים מתים בפחות משנייה ללא איבוד איכות, חברו מספר קטעים עם קריינות מסונכרנת וכתוביות עברית+אנגלית (Heblish) באופליין, וייצאו ישירות ל-Discord, YouTube, WhatsApp ו-TikTok.',
         ctaDownload: 'הורדה בחינם (Windows 10/11)', ctaPricing: 'תוכניות Pro ($5/חודש או $19 לכל החיים)',
         heroNote: '<b>הורדת .exe מיידית</b> · בלי חשבון · בלי Watermark · הסרה בכל רגע',
+        heroSmartscreen: 'ℹ️ תוכנת אינדי חדשה: Windows עלול להציג <b>״מפרסם לא מוכר״</b> — לוחצים <b>מידע נוסף ← הפעל בכל זאת</b> (<a href="#faq-smartscreen" style="color:#a78bfa; text-decoration:underline;">למה?</a>)',
         trust1: 'עיבוד 100% אופליין', trust2: 'ללא Watermark בחינם', trust3: 'האצת GPU (NVENC / AMD / QSV)',
         tabStudio: 'סטודיו עריכה וכתוביות', tabDash: 'דשבורד SSD', tabClean: 'ניקוי קטעים מתים',
         statRaw: 'הקלטה גולמית', statOut: 'מוכן ל-Discord', statSaved: 'נפח SSD שפונה',
@@ -1166,6 +1175,8 @@
         a4: 'כן — האפליקציה מזהה אוטומטית תיקיות מ-ShadowPlay, SteelSeries Moments, OBS, Game Bar, AMD ReLive, Medal, Outplayed ו-Steam, ומשתמשת בהאצת כרטיס מסך עם גיבוי אוטומטי ל-CPU.',
         q5: 'מה מדיניות ההחזר הכספי ואיך מקבלים תמיכה?',
         a5: 'יש החזר כספי מלא תוך 14 יום על רכישת Pro בלי שאלות מיותרות. לכל בעיה או שאלה אפשר לשלוח מייל אל <a href="mailto:eitan@dollytoyie.com" style="color:#a78bfa; text-decoration:underline;">eitan@dollytoyie.com</a>.',
+        q6: 'למה Windows מציג ״מפרסם לא מוכר״ (Unknown publisher) בהתקנה?',
+        a6: 'BloatCut היא תוכנת אינדי חדשה ועדיין לא חתומה בתעודת Code Signing שנתית של Microsoft, ולכן Windows SmartScreen מציג את ההתראה הרגילה בהתקנה הראשונה. לוחצים <b>מידע נוסף (More info)</b> ← <b>הפעל בכל זאת (Run anyway)</b> כדי להתקין. כל הגרסאות שקופות וציבוריות ב-GitHub והתוכנה רצה 100% מקומית על המחשב שלך.',
         footText: 'סטודיו קליפים וניקוי SSD לגיימרים — 100% מקומי ב-Windows.',
         footPrivacy: 'מדיניות פרטיות', footTerms: 'תנאי שימוש', footRefund: 'מדיניות החזרים (14 יום)', footReleases: 'הורדות ל-Windows',
         footMor: '© 2026 BloatCut. תשלומים, מיסים ומסירת רישיונות מנוהלים באופן מאובטח ע״י Polar.sh.'
