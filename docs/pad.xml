@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XML_DIZ_INFO>
+  <MASTER_PAD_VERSION_INFO>
+    <MASTER_PAD_VERSION>3.11</MASTER_PAD_VERSION>
+    <MASTER_PAD_EDITOR>BloatCut Release Automation</MASTER_PAD_EDITOR>
+    <MASTER_PAD_INFO>Portable Application Description (PAD) file for BloatCut Windows Desktop App</MASTER_PAD_INFO>
+  </MASTER_PAD_VERSION_INFO>
+  <Company_Info>
+    <Company_Name>BloatCut</Company_Name>
+    <Address_1></Address_1>
+    <Address_2></Address_2>
+    <City_Town></City_Town>
+    <State_Province></State_Province>
+    <Zip_Postal_Code></Zip_Postal_Code>
+    <Country>Israel</Country>
+    <Company_WebSite_URL>https://bloatcut.app</Company_WebSite_URL>
+    <Contact_Info>
+      <Author_First_Name>Eitan</Author_First_Name>
+      <Author_Last_Name>Skital</Author_Last_Name>
+      <Author_Email>eitan@bloatcut.app</Author_Email>
+      <Contact_First_Name>Eitan</Contact_First_Name>
+      <Contact_Last_Name>Skital</Contact_Last_Name>
+      <Contact_Email>support@bloatcut.app</Contact_Email>
+    </Contact_Info>
+    <Support_Info>
+      <Sales_Email>support@bloatcut.app</Sales_Email>
+      <Support_Email>support@bloatcut.app</Support_Email>
+      <General_Email>support@bloatcut.app</General_Email>
+      <Sales_Phone></Sales_Phone>
+      <Support_Phone></Support_Phone>
+      <General_Phone></General_Phone>
+      <Fax_Phone></Fax_Phone>
+    </Support_Info>
+  </Company_Info>
+  <Program_Info>
+    <Program_Name>BloatCut</Program_Name>
+    <Program_Version>0.2.22</Program_Version>
+    <Program_Release_Month>12</Program_Release_Month>
+    <Program_Release_Day>27</Program_Release_Day>
+    <Program_Release_Year>2026</Program_Release_Year>
+    <Program_Cost_Dollars>0</Program_Cost_Dollars>
+    <Program_Cost_Other_Code>USD</Program_Cost_Other_Code>
+    <Program_Cost_Other>Free (optional $19 one-time Lifetime Pro)</Program_Cost_Other>
+    <Program_Type>Freemium</Program_Type>
+    <Program_Release_Status>Major Update</Program_Release_Status>
+    <Program_Install_Support>Install and Uninstall</Program_Install_Support>
+    <Program_OS_Support>Win10 x64,Win11 x64</Program_OS_Support>
+    <Program_Language>English,Hebrew</Program_Language>
+    <Program_Change_Info>Updated YouTube and TikTok publishing credentials and public release metadata.</Program_Change_Info>
+    <Program_Specific_Category>Audio and Video</Program_Specific_Category>
+    <Program_Category_Class>Audio &amp; Multimedia::Video Tools</Program_Category_Class>
+    <Program_System_Requirements>Windows 10 or Windows 11 (64-bit)</Program_System_Requirements>
+    <File_Info>
+      <File_Size_Bytes>66021740</File_Size_Bytes>
+      <File_Size_K>64474</File_Size_K>
+      <File_Size_MB>62.96</File_Size_MB>
+    </File_Info>
+    <Expire_Info>
+      <Has_Expire_Info>N</Has_Expire_Info>
+      <Expire_Count></Expire_Count>
+      <Expire_Based_On>Days</Expire_Based_On>
+      <Expire_Other_Info></Expire_Other_Info>
+      <Expire_Month></Expire_Month>
+      <Expire_Day></Expire_Day>
+      <Expire_Year></Expire_Year>
+    </Expire_Info>
+  </Program_Info>
+  <Program_Descriptions>
+    <English>
+      <Keywords>gaming clips, video trimmer, lossless trim, shadowplay, obs, steelseries, medal, discord compressor, offline captions, whisper, ssd cleaner, windows</Keywords>
+      <Char_Desc_45>Offline gaming clip trimmer and SSD cleaner.</Char_Desc_45>
+      <Char_Desc_80>100% offline Windows gaming clip trimmer, organizer, and Discord compressor.</Char_Desc_80>
+      <Char_Desc_250>Organize, trim losslessly, caption offline, and compress ShadowPlay, OBS, and SteelSeries gaming clips under 10 MB for Discord and WhatsApp — 100% locally on Windows with zero watermarks on Free.</Char_Desc_250>
+      <Char_Desc_450>BloatCut is a lightweight, 100% local Windows 10/11 desktop app that scans NVIDIA ShadowPlay, SteelSeries Moments, OBS, and Medal folders to reclaim wasted SSD space. It detects loud action peaks in one click, cuts dead footage losslessly in seconds, generates offline auto-captions (English and Hebrew/Heblish), and compresses clips under 10 MB for Discord and WhatsApp with zero cloud uploads and zero watermarks on the free tier.</Char_Desc_450>
+      <Char_Desc_2000>BloatCut is a lightweight, 100% local Windows 10/11 desktop app (built with Rust, Tauri v2, FFmpeg, and whisper.cpp) designed for PC gamers and content creators who want to reclaim SSD space without cloud uploads or monthly subscriptions.
+
+Key features:
+- Auto-scans NVIDIA ShadowPlay, SteelSeries Moments, OBS, and Medal capture folders
+- One-click audio hype/action peak detection on waveforms
+- Lossless dead-footage trimming in under 1 second with zero quality loss
+- Batch cleanup to reclaim dozens of gigabytes safely (moves to Recycle Bin or Archive)
+- Offline auto-captions using local Whisper models (English and Hebrew/Heblish with proper RTL+LTR ordering)
+- One-click compression under 10 MB for Discord Free and WhatsApp with zero watermarks
+- Free forever with optional $19 one-time Lifetime Pro (2 PCs, no subscription)
+
+Installer SHA-256 (v0.2.22): 18eb5b11315e227457a24199714a7dd9c68bdb53a8465f4113ea41f2562f4fe9
+VirusTotal Report: https://www.virustotal.com/gui/file/18eb5b11315e227457a24199714a7dd9c68bdb53a8465f4113ea41f2562f4fe9</Char_Desc_2000>
+    </English>
+  </Program_Descriptions>
+  <Web_Info>
+    <Application_URLs>
+      <Application_Info_URL>https://bloatcut.app</Application_Info_URL>
+      <Application_Order_URL>https://buy.polar.sh/polar_cl_aR0IKJRoEn1w2Vr3mFViBCkd04ap53YO1HBVM3DQg7M</Application_Order_URL>
+      <Application_Screenshot_URL>https://bloatcut.app/media/bloatcut-demo-poster.jpg</Application_Screenshot_URL>
+      <Application_Icon_URL>https://bloatcut.app/media/BloatCut_EndCard_16x9.png</Application_Icon_URL>
+      <Application_XML_File_URL>https://bloatcut.app/pad.xml</Application_XML_File_URL>
+    </Application_URLs>
+    <Download_URLs>
+      <Primary_Download_URL>https://github.com/TootyFruty/bloatcut-releases/releases/download/v0.2.22/BloatCut_0.2.22_x64-setup.exe</Primary_Download_URL>
+      <Secondary_Download_URL>https://github.com/TootyFruty/bloatcut-releases/releases/latest</Secondary_Download_URL>
+      <Additional_Download_URL_1></Additional_Download_URL_1>
+      <Additional_Download_URL_2></Additional_Download_URL_2>
+    </Download_URLs>
+  </Web_Info>
+  <Permissions>
+    <Distribution_Permissions>Freeware / Freemium installer may be listed and mirrored unmodified with attribution to https://bloatcut.app.</Distribution_Permissions>
+    <EULA>https://bloatcut.app/terms.html</EULA>
+  </Permissions>
+</XML_DIZ_INFO>
