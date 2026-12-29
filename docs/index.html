@@ -254,6 +254,7 @@
     .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
     details {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+      scroll-margin-top: 84px;
     }
     summary { font-weight: 700; font-size: 14px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     summary::after { content: "+"; color: var(--primary); font-size: 18px; font-weight: 700; }
@@ -903,9 +904,9 @@
           <summary data-i18n="q5">What is your refund policy &amp; how do I get support?</summary>
           <p data-i18n="a5">We offer a no-hassle 14-day refund on Pro purchases. If anything doesn't work on your setup, email <a href="mailto:support@bloatcut.app" style="color:#a78bfa; text-decoration:underline;">support@bloatcut.app</a> and we'll help you directly or issue a full refund.</p>
         </details>
-        <details id="faq-smartscreen">
+        <details id="faq-smartscreen" open>
           <summary data-i18n="q6">Why does Windows show “Unknown publisher” when installing?</summary>
-          <p data-i18n="a6">BloatCut is a new indie app and isn't signed with a paid Windows Code Signing certificate yet, so Windows SmartScreen displays a standard “Windows protected your PC” notice on first run. Click <b>More info</b> → <b>Run anyway</b> to install. Every release is published transparently on our public GitHub releases page, and the app runs 100% locally on your PC.</p>
+          <p data-i18n="a6">BloatCut is a new indie app and isn't signed with a paid Windows Code Signing certificate yet, so Windows SmartScreen displays a standard “Windows protected your PC” notice on first run. Click <b>More info</b> → <b>Run anyway</b> to install. Every release is published transparently on our public GitHub releases page, and the app runs 100% locally on your PC. You can check the independent security scan here: <a href="https://www.virustotal.com/gui/file/18eb5b11315e227457a24199714a7dd9c68bdb53a8465f4113ea41f2562f4fe9" target="_blank" rel="noopener" style="color:#a78bfa; text-decoration:underline;">View VirusTotal Scan Report (v0.2.22)</a>.</p>
         </details>
       </div>
     </div>
@@ -1072,7 +1073,7 @@
         q5: 'What is your refund policy & how do I get support?',
         a5: 'We offer a no-hassle 14-day refund on Pro purchases. If anything doesn\'t work on your setup, email <a href="mailto:support@bloatcut.app" style="color:#a78bfa; text-decoration:underline;">support@bloatcut.app</a> and we\'ll help you directly or issue a full refund.',
         q6: 'Why does Windows show “Unknown publisher” when installing?',
-        a6: 'BloatCut is a new indie app and isn\'t signed with a paid Windows Code Signing certificate yet, so Windows SmartScreen displays a standard “Windows protected your PC” notice on first run. Click <b>More info</b> → <b>Run anyway</b> to install. Every release is published transparently on our public GitHub releases page, and the app runs 100% locally on your PC.',
+        a6: 'BloatCut is a new indie app and isn\'t signed with a paid Windows Code Signing certificate yet, so Windows SmartScreen displays a standard “Windows protected your PC” notice on first run. Click <b>More info</b> → <b>Run anyway</b> to install. Every release is published transparently on our public GitHub releases page, and the app runs 100% locally on your PC. You can check the independent security scan here: <a href="https://www.virustotal.com/gui/file/18eb5b11315e227457a24199714a7dd9c68bdb53a8465f4113ea41f2562f4fe9" target="_blank" rel="noopener" style="color:#a78bfa; text-decoration:underline;">View VirusTotal Scan Report (v0.2.22)</a>.',
         footText: '100% Local Windows Gaming Clip Studio & SSD Cleaner.',
         footPrivacy: 'Privacy Policy', footTerms: 'Terms of Service', footRefund: '14-Day Refund Policy', footReleases: 'Windows Releases',
         footMor: '© 2026 BloatCut. Payments, global sales tax/VAT, and license delivery are securely handled by Polar.sh (Merchant of Record).'
@@ -1185,7 +1186,7 @@
         q5: 'מה מדיניות ההחזר הכספי ואיך מקבלים תמיכה?',
         a5: 'יש החזר כספי מלא תוך 14 יום על רכישת Pro בלי שאלות מיותרות. לכל בעיה או שאלה אפשר לשלוח מייל אל <a href="mailto:support@bloatcut.app" style="color:#a78bfa; text-decoration:underline;">support@bloatcut.app</a>.',
         q6: 'למה Windows מציג ״מפרסם לא מוכר״ (Unknown publisher) בהתקנה?',
-        a6: 'BloatCut היא תוכנת אינדי חדשה ועדיין לא חתומה בתעודת Code Signing שנתית של Microsoft, ולכן Windows SmartScreen מציג את ההתראה הרגילה בהתקנה הראשונה. לוחצים <b>מידע נוסף (More info)</b> ← <b>הפעל בכל זאת (Run anyway)</b> כדי להתקין. כל הגרסאות שקופות וציבוריות ב-GitHub והתוכנה רצה 100% מקומית על המחשב שלך.',
+        a6: 'BloatCut היא תוכנת אינדי חדשה ועדיין לא חתומה בתעודת Code Signing שנתית של Microsoft, ולכן Windows SmartScreen מציג את ההתראה הרגילה בהתקנה הראשונה. לוחצים <b>מידע נוסף (More info)</b> ← <b>הפעל בכל זאת (Run anyway)</b> כדי להתקין. כל הגרסאות שקופות וציבוריות ב-GitHub והתוכנה רצה 100% מקומית על המחשב שלך. אפשר לצפות בדוח הסריקה הבטיחותי העצמאי כאן: <a href="https://www.virustotal.com/gui/file/18eb5b11315e227457a24199714a7dd9c68bdb53a8465f4113ea41f2562f4fe9" target="_blank" rel="noopener" style="color:#a78bfa; text-decoration:underline;">דוח סריקה ב-VirusTotal (v0.2.22)</a>.',
         footText: 'סטודיו קליפים וניקוי SSD לגיימרים — 100% מקומי ב-Windows.',
         footPrivacy: 'מדיניות פרטיות', footTerms: 'תנאי שימוש', footRefund: 'מדיניות החזרים (14 יום)', footReleases: 'הורדות ל-Windows',
         footMor: '© 2026 BloatCut. תשלומים, מיסים ומסירת רישיונות מנוהלים באופן מאובטח ע״י Polar.sh.'
@@ -1303,6 +1304,25 @@
         }
       })
       .catch(() => {});
+
+    // Always open the SmartScreen FAQ when clicking "why?" / visiting #faq-smartscreen
+    function openSmartscreenFaq(scroll) {
+      const faq = document.getElementById('faq-smartscreen');
+      if (!faq) return;
+      faq.open = true;
+      if (scroll) faq.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    document.addEventListener('click', (e) => {
+      const link = e.target && e.target.closest ? e.target.closest('a[href="#faq-smartscreen"]') : null;
+      if (!link) return;
+      e.preventDefault();
+      history.replaceState(null, '', '#faq-smartscreen');
+      openSmartscreenFaq(true);
+    });
+    window.addEventListener('hashchange', () => {
+      if (location.hash === '#faq-smartscreen') openSmartscreenFaq(true);
+    });
+    if (location.hash === '#faq-smartscreen') openSmartscreenFaq(false);
   </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fab11b284a0b41aba4591cdcad3791c7"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
